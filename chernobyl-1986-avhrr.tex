@@ -1,0 +1,520 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+% Figure 1 uses the pictures in figures/. Figure 2 is drawn from tables in data/.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\definecolor{amber}{RGB}{224,138,0}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Heat at the Chernobyl Reactor in a Weather Satellite Image of 26 April 1986},
+    pdfsubject={Archival thermal infrared image of the Chernobyl accident from NOAA-9},
+    pdfkeywords={Chernobyl, NOAA-9, AVHRR, thermal infrared, hot spot, 1986}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\hyphenation{April}
+
+\theoremstyle{definition}
+\newtheorem{result}{Result}[section]
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\um}{\textmu m}
+\newcommand{\unit}{W/(m$^2$\,sr\,\um)}
+\newcommand{\pic}[1]{\begin{tikzpicture}[baseline=(p.south)]
+  \node[inner sep=0] (p) {\includegraphics[width=.222\textwidth]{figures/#1.png}};
+  \begin{scope}[amber, line width=.9pt]
+    \draw (p.center) ++(.30,0) -- ++(.32,0);  \draw (p.center) ++(-.30,0) -- ++(-.32,0);
+    \draw (p.center) ++(0,.30) -- ++(0,.32);  \draw (p.center) ++(0,-.30) -- ++(0,-.32);
+  \end{scope}
+  \draw[black!45, line width=.3pt] (p.south west) rectangle (p.north east);
+\end{tikzpicture}}
+\pgfdeclarehorizontalshading{inkramp}{100bp}{rgb(0bp)=(1,1,1); rgb(25bp)=(1,1,1); rgb(37.5bp)=(.788,.839,.890);
+  rgb(50bp)=(.490,.612,.729); rgb(62.5bp)=(.247,.416,.569); rgb(75bp)=(.090,.216,.341); rgb(100bp)=(.090,.216,.341)}
+\newcommand{\grays}[2]{\begin{tikzpicture}[baseline]
+  \shade[left color=black, right color=white] (0,0) rectangle (1.55,.17); \draw[black!45, line width=.3pt] (0,0) rectangle (1.55,.17);
+  \node[left, font=\footnotesize, inner sep=2pt] at (0,.085) {#1}; \node[right, font=\footnotesize, inner sep=2pt] at (1.55,.085) {#2};
+\end{tikzpicture}}
+\newcommand{\inks}[2]{\begin{tikzpicture}[baseline]
+  \shade[shading=inkramp] (0,0) rectangle (1.55,.17); \draw[black!45, line width=.3pt] (0,0) rectangle (1.55,.17);
+  \node[left, font=\footnotesize, inner sep=2pt] at (0,.085) {#1}; \node[right, font=\footnotesize, inner sep=2pt] at (1.55,.085) {#2};
+\end{tikzpicture}}
+\setlength{\belowcaptionskip}{4pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.7}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.8}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil\textsc{Chernobyl in a weather satellite image of 26 April 1986}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Heat at the Chernobyl Reactor\\[3pt]
+  in a Weather Satellite Image of 26 April 1986\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+Reactor~4 of the Chernobyl nuclear power station exploded on 26~April 1986 at about 01:23:45 local time, which is 21:23:45 on 25~April in Universal Time. The weather
+satellite NOAA-9 passed over the site 14~hours and 39~minutes later, at 12:03 Universal Time, and the station at Dundee received
+the image in full resolution. The sky over the plant was clear. The image shows a compact source of heat about 0.3~km from
+reactor~4, with an error of about 0.2~km. At 3.7~\um\ its picture element gives 318~K, against 308~K at the same place the day
+before, while the raw values of the four other channels agree on the two days within three counts. The excess over the surrounding land is 17~times its
+scatter. No other clear place within 100~km has one like it on that day, but the day before there was one, 64~km away. Such a change can happen without an accident.
+Six of 4,000 random clear places changed at least as much, and a cement works in Poland
+changed by half as much, which is slightly more in units of the scatter. The result rests on this one image. The source radiated 7 to 14~MW if its temperature was between 700 and 1400~K, or 4 to 13~MW if the
+small excess of the day before is subtracted. The image alone excludes only temperatures below about 400~K. The heat available in the core makes more than about 600~K probable. The image does not
+tell the open reactor from burning debris beside it. The heat of the reactor on 29~April has been known from Landsat~5 since 1986. A paper of 1995
+by Givri probably reported heat from NOAA-9 images before us. We could not obtain it and do not know which image it shows. We therefore do not claim that our result is
+new. A verifier recomputes the main numbers from the data supplied with the paper.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+An explosion destroyed reactor~4 of the Chernobyl nuclear power station on 26~April 1986 at about 01:23:45 local time, which is 21:23:45 on
+25~April in Universal Time~\cite{degeer}. All times below are in Universal Time unless local time is named. Local time was four hours ahead.
+
+The picture elements of weather satellites are a kilometre wide. One of their channels, at 3.7~\um, still reacts so strongly to heat that a few
+hundred square metres at the temperature of a fire stand out. This paper examines what the satellite NOAA-9 recorded at the site at the last noon before the explosion and
+at the first noon after it.
+
+\begin{result}\label{res:main}
+On 26~April 1986 at 12:03:08 the satellite NOAA-9 recorded a compact source of heat at the Chernobyl nuclear power station, about 0.3~km from
+the place of reactor~4, with an error of about 0.2~km. On 25~April at 12:14, nine hours before the explosion, the same place shows no such source.
+The source radiated 7 to 14~MW if its temperature was between 700 and 1400~K, or 4 to 13~MW above the day before. The
+image alone excludes only temperatures below about 400~K. The heat available in the core makes more than about 600~K probable.
+\end{result}
+
+\subsection{Earlier work}\label{sec:earlier}
+
+The heat of the reactor three days later is well known. Landsat~5 recorded the site on 29~April 1986 at 08:20. Richter and others~\cite{richter}
+estimated 1000 to 1300~K from this image, and Rothery~\cite{rothery} 1130 to 1430~K on small parts of four elements, about 2~m$^2$
+in all. We read the abstracts of both. The U.S. Geological Survey~\cite{usgs} describes the same image and one of SPOT from 1~May, and finds the hot spot gone on 8~May.
+
+Heat at the reactor has probably been reported from NOAA-9 before. Givri~\cite{givri} wrote in 1995 on satellite data of industrial hazards. We could not obtain the
+paper. The words of its abstract in an index include NOAA~9, AVHRR, hot spot, night, Chernobyl, April and 1986, and it cites the two Landsat studies above. A textbook~\cite{smith} cites
+it for heat of the accident found in satellite images, but we saw this sentence only in a search extract. The word night suggests an image other than ours, but this is a guess. If Givri shows the
+noon image of 26~April, the finding belongs to that paper. The abstract of Matson and others~\cite{matson}
+on fires in images of NOAA satellites names a case study in the Soviet Union, without the place. We could not read that paper either. Nothing in this paper is therefore called new.
+
+Brandli~\cite{brandli} published one page on ``Satellite Evidence of `Chernobyl'\,'' in 1988. It shows an image of a military weather satellite in visible light from 2~May 1986, with a lane free of cloud downwind of the
+plant, which the letter ascribes to the accident. It does not concern heat.
+
+The annual report of the British Meteorological Office for 1986~\cite{metoffice} shows a NOAA-9 image of
+27~April, 02:00, at 11~\um. It names the warm cooling ponds and does not mention heat at the reactor. Its text says less than 24~hours after the explosion, which does not fit the time marked on the picture. A Japanese study of
+1986~\cite{toyota} shows land cover in a NOAA image of 1982. A Russian web page~\cite{meteor} has a picture of a
+Meteor satellite, said to be from ten hours after the explosion, of which we read only the caption. Claims of warm spots in the
+atmosphere above the region~\cite{pulinets} do not concern the ground. In the texts that we could read we found no report of the noon image of 26~April.
+
+\section{Images and pointing}\label{sec:images}
+
+\subsection{The images}\label{sec:data}
+
+The radiometer AVHRR on NOAA-9 scanned six lines a second with 2,048 elements each, in five channels: red light (0.6~\um), near infrared
+(0.9~\um), and infrared at 3.7, 11 and 12~\um. The station at Dundee kept images in full resolution~\cite{dundee}. We have its ten
+passes of 25 and 26~April 1986. Only two of them reach the site, 25~April at 12:14 and 26~April at 12:03.
+
+A line of the files has 11,100 words of 10~bits, and the content of 106 of them is fixed. In the 401~lines around the
+reactor none of these 425,060 bits is wrong on 26~April. On 25~April all errors are in a single line, 119~lines from the reactor. The
+infrared channels are calibrated with the view of cold space and of a target of 292.5~K inside the instrument, as in the program
+pygac~\cite{pygac}. A low count means strong infrared light, and channel~3, at 3.7~\um, reaches the end of its scale at 322~K. Our temperatures agree with the climate record
+PATMOS-x~\cite{patmosx} at 91 and 82~even places. The median difference is below 0.3~K in channel~3 and at most 0.12~K in channels~4 and~5.
+
+\subsection{The place of the reactor}\label{sec:place}
+
+Reactor~4 stands at 51.3896~N, 30.0990~E. The hot spot in the Landsat image of 29~April~\cite{landsat} lies less than 60~m from this
+point in its bands~5 and~7. The position of an element follows from the orbit of the satellite and the time in the line. The remaining error was fitted on coasts and lakes~\cite{jrc} more than
+100~km from the reactor, in 43 windows on 25~April and in 35 on 26~April, which scatter by 0.15 to 0.18~elements. The reactor then falls on line 1191.18 and sample 696.65 on
+25~April, and on line 1083.56 and sample 909.31 on 26~April, counted from zero. The lines are 1.10~km apart, the samples 0.92 and 0.83~km. The satellite
+stood 20 and 7~degrees from the zenith. As a test, 16~shore windows within 100~km are off by 0.1~lines and 0.2~samples in the median on 26~April. On 25~April clouds leave only
+two, which are off by 0.6~lines, so the place is less certain on that day.
+
+\section{The measure and the rules}\label{sec:rules}
+
+The rules were saved before any value within 100~km of the reactor was read. Their text, as saved then, is in the file \code{data/rules.md}. They take the clear dry land that lies 6 to 25~elements away from a place.
+A linear fit to it gives the light that channel~3 should have for the values of the four other channels. The excess of an element is its light above this value, in \unit. The largest excess among the nine
+elements around the place counts. The scatter of the land is 1.48~times the median absolute deviation.
+
+Heat at the reactor is called seen if four conditions hold. The excess is more than 7.3~times the scatter. It exceeds that of 25~April by more than
+5~times the combined scatter of the two days. This change is larger than at every place without furnaces that is clear on both days. The hottest element
+is one of the four around the computed place or touches them.
+
+We departed from the rules in three points. The list of comparison places was written after the reactor had been
+measured. For the strength we use a fit beside the method that they name. The image
+of the night exceeds the limit of its rule, but we do not count it, because the plant was at the edge of cloud and the rule overlooked the cooling pond (Section~\ref{sec:night}). Tests that the rules do not name, such as the search of the whole images and the mirrored sunlight, were added later.
+
+\section{The noon of 26 April}\label{sec:noon}
+
+\begin{figure}[t]
+\centering
+\begin{tabular}{@{}r@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}
+ & \footnotesize Channel 1, red light & \footnotesize Channel 4, 11 \um & \footnotesize Channel 3, 3.7 \um & \footnotesize Excess in channel 3 \\[2pt]
+\rotatebox{90}{\footnotesize\hspace{1.0em}25 April, 12:14} & \pic{25_april_channel_1} & \pic{25_april_channel_4} & \pic{25_april_channel_3} & \pic{25_april_excess} \\[3pt]
+\rotatebox{90}{\footnotesize\hspace{1.0em}26 April, 12:03} & \pic{26_april_channel_1} & \pic{26_april_channel_4} & \pic{26_april_channel_3} & \pic{26_april_excess} \\[2pt]
+ & \grays{0.05}{0.20} & \grays{298}{278 K} & \grays{318}{290 K} & \inks{0}{0.27} \\
+\end{tabular}
+\caption{The surroundings of the reactor on both days, 24 by 24~km, north up. Orange marks point to reactor~4, and the orange line is the
+shore of the cooling pond and of other water. Clouds are white in the first two columns. In the third column the cool pond is light, and the
+black element of 26~April is the source. The measure does not apply to cloud and water, which are grey in the last column. The scales give reflectance,
+kelvin, and the excess in \unit.}
+\label{fig:pictures}
+\end{figure}
+
+In the image of 26~April the element at line 1083, sample 909 stands out in channel~3 (Figure~\ref{fig:pictures}). Its count is 150. The next lowest counts among the 51 by
+51~elements around it are 276 and 290. Table~\ref{tab:counts} compares the raw counts with those at the same place on the day before. Four channels agree within three counts.
+In channel~3 the light rose from 0.606 to 0.893~\unit. This comparison needs no model.
+
+\begin{table}[b]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{9pt}
+\caption{Raw counts at the place of the source, and the temperatures that follow from them.}
+\label{tab:counts}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Counts in channel} & \multicolumn{2}{c}{Temperature, K} \\
+\cmidrule(lr){3-7}\cmidrule(l){8-9}
+Image & Line, sample & 1 & 2 & 3 & 4 & 5 & Channel 3 & Channel 4 \\
+\midrule
+25 April, 12:14 & 1191, 697 & 130 & 136 & 421 & 314 & 361 & 307.9 & 297.4 \\
+26 April, 12:03 & 1083, 909 & 130 & 133 & 150 & 313 & 362 & 317.8 & 297.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The excess is 0.270 on 26~April, 16.9~times the scatter of the land. On 25~April it was 0.058, or 2.8~times the scatter. The change is 0.213, or 8.2~times the combined scatter.
+All four conditions of the rule are met. With seven settings of the frame and of the limits for cloud and water the ratio is 13.6 to 18.1 on 26~April and
+2.1 to 3.0 on 25~April. Channels~1 and~2 matter, because they stand for the sunlight that dry ground reflects at 3.7~\um. Without them the ratio is only 4.6 to 6.1 on
+26~April, below the limit of the rule, and 3.6 to 4.0 on 25~April.
+
+The elements beside and below the hottest one have an excess of 0.076, 0.060 and 0.029, as expected, since the fields of view of neighbouring elements overlap (Section~\ref{sec:strength}). An error in the
+transmission would stay in one element.
+
+The sky over the plant was clear on 26~April. The nine elements around the reactor have 293.4 to 297.5~K in channel~4, the warm land around it 295.0~K. Their reflectance is at most 0.023 above that of
+the land. The nearest cloud is 3.7~km to the east. On 25~April one of the nine elements is 0.060 brighter than the land and the coldest of the nine, like a small cloud. It also has the largest excess
+of that day, which may therefore be sunlight on this cloud.
+
+\section{Comparison places}\label{sec:comparison}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.80\textwidth, height=6.4cm, xmin=-.13, xmax=.45, ymin=-.13, ymax=.425,
+  axis lines=left, axis line style={-, black!60}, tick align=outside, tick style={black!60},
+  xtick={-.1,0,.1,.2,.3,.4}, ytick={-.1,0,.1,.2,.3,.4}, label style={font=\footnotesize},
+  tick label style={font=\footnotesize, /pgf/number format/fixed}, xlabel={Excess on 25 April, \unit}, ylabel={Excess on 26 April, \unit},
+  legend style={at={(.5,1.04)}, anchor=south, draw=none, font=\footnotesize, legend columns=3, /tikz/every even column/.append style={column sep=10pt}, /tikz/every odd column/.append style={column sep=3pt}}, legend image post style={scale=1.2}]
+\addplot[black!45, line width=.4pt, forget plot] coordinates {(-.13,-.13) (.425,.425)}
+  node[pos=.585, sloped, above, font=\footnotesize, text=black!60, inner sep=2pt] {no change};
+\addplot[only marks, mark=*, mark size=.55pt, black!30] table[x=excess_25_april, y=excess_26_april, col sep=comma] {data/random_places.csv};
+\addlegendentry{random clear places}
+\addplot[only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=black!80, line width=.6pt}]
+  table[x=without_furnace_25, y=without_furnace_26, col sep=comma] {data/figure_2.csv};
+\addlegendentry{power stations and towns}
+\addplot[only marks, mark=triangle*, mark size=2.6pt, black!75] table[x=furnace_25, y=furnace_26, col sep=comma] {data/figure_2.csv};
+\addlegendentry{steel and cement works}
+\addplot[only marks, mark=*, mark size=3.1pt, ink, forget plot] table[x=reactor_25, y=reactor_26, col sep=comma] {data/figure_2.csv};
+\node[font=\footnotesize\bfseries, text=ink, anchor=west] at (axis cs:.063,.272) {reactor 4};
+\node[font=\footnotesize, anchor=west] at (axis cs:.059,.171) {Chelm};
+\node[font=\footnotesize, anchor=east] at (axis cs:.323,.396) {Cherepovets};
+\node[font=\footnotesize, anchor=west] at (axis cs:.249,.214) {Kosice};
+\node[font=\footnotesize, anchor=west] at (axis cs:.239,.104) {Katowice};
+\node[font=\footnotesize, anchor=west] at (axis cs:.349,.322) {Yenakiieve};
+\end{axis}
+\end{tikzpicture}
+\caption{The excess in channel~3 on both days at 4,000 random clear places and at the chosen places that were clear on both days. The picture leaves out
+five random places with a higher excess on one of the days.}
+\label{fig:places}
+\end{figure}
+
+We measured 52 other places in the same way: 45 power stations and towns, and seven steel or cement works. Of the first kind 19 were clear on both days. None of them has an excess of 0.1 on either day, and
+their largest change is 0.061, or 1.8~times the scatter (Figure~\ref{fig:places}).
+
+Works with furnaces are different. The steel works at Cherepovets, Kosice, Katowice and Yenakiieve have an excess of 0.10 to 0.39 on both days. The cement works at Chelm in Poland changed like the reactor, from 0.054 to 0.169. This is 8.7~times the combined scatter, against 8.2 at the
+reactor, because the land around it is more even. In light it is about half of the change at the reactor. Such a change therefore does not prove an accident by itself.
+
+Of 4,000 random clear places 12 have as large an excess as the reactor on 26~April and five on 25~April. Six have as large a change both in light and in units of the scatter. Three of the six are clear on both days, and there channel~3 rose strongly while the other channels changed much less, as at the reactor. The other three have cloud on one of the days. We do not know what these places are. The limit of 7.3
+in the rule is exceeded at 64 of them on 26~April and at 57 on 25~April.
+
+We also searched both whole images for places with an excess above 0.20 and above 8~times the scatter. On 26~April the reactor is the only one within 100~km, where about half of the ground was clear. There are
+three others within 200~km and 48 within 400~km, or one for 5,900~km$^2$ of clear land. On 25~April there are five within 100~km and 73 within 400~km, the nearest 14~km from the reactor. Four of the five lie on or beside cloud. The fifth, 64~km to the north-west, is in clear sky and stronger than the source at the reactor, with an excess of 0.36. The image alone cannot exclude an unrelated
+fire beside the power station, but at this density it would be a rare coincidence.
+
+\section{Strength and temperature}\label{sec:strength}
+
+A small hot place appears with the shape of the field of view of the instrument, which is about 1.4 to 1.5~thousandths of a radian wide~\cite{podguide}. We fitted this shape to the 25~elements around the source,
+with five settings of the measure, two widths and two degrees of blur. The 20~fits have a chi square of 16 to 38 for 21~degrees of freedom. The centre lies 0.29~km east and 0.31~km south of reactor~4.
+Corrected by what the near shores are off, it lies 0.08~km east and 0.21~km south. The distance is 0.4 or 0.2~km, and the error is about 0.2~km.
+
+At the satellite the source gave 0.49~MW per steradian and micrometre, with a range of 0.42 to 0.56. The same fit at this place on 25~April gives almost nothing, $0.016\pm0.018$~\unit\ against $0.298\pm0.020$ on 26~April. The sum of the nine
+elements, the method named in the rules, gives 0.34 to 0.50 on 26~April and 0.06 to 0.18 on 25~April, depending on the setting and, on 26~April, on whether the nine are centred on line 1084, to which the computed place rounds, or on line 1083, where the source is. Table~\ref{tab:power} turns these numbers into power for a black surface seen from above. We assume that between 0.80 and 0.95 of
+the light at 3.7~\um\ passed through the air.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\caption{Area and radiated power of the source for four temperatures. The area is for the fit, with 0.88 of the light passing through the air. The last two columns subtract the
+excess of the day before.}
+\label{tab:power}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Power, MW} \\
+\cmidrule(l){3-6}
+Temperature, K & Area, m$^2$ & Fit & Nine elements & Fit, less 25 April & Nine, less 25 April \\
+\midrule
+600 & 2,080 & 12.2 to 19.4 & 9.9 to 17.1 & 11.9 to 17.1 & 7.3 to 13.2 \\
+700 & 830 & 9.0 to 14.3 & 7.3 to 12.6 & 8.7 to 12.6 & 5.3 to 9.7 \\
+1000 & 155 & 7.0 to 11.1 & 5.7 to 9.8 & 6.8 to 9.8 & 4.2 to 7.6 \\
+1400 & 49 & 8.5 to 13.5 & 6.9 to 12.0 & 8.3 to 11.9 & 5.1 to 9.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The image does not measure the temperature. Channel~3 alone gives only the strength. Channel~4 gives a lower limit. There the element is 1.0~K warmer than its dry neighbours, and on clear land this difference scatters by
+1.0~K. A source below about 400 to 430~K would have warmed it more. A second limit comes from the heat that was available. The fission products in the core gave about 15~MW at that hour by the formula of Way and Wigner~\cite{way}, with the
+real power of the last day. A source colder than about 550 to 630~K would have to radiate more than that. This limit is soft, because burning graphite~\cite{grs} and the heat stored in the core gave heat as well. A source of 500~K would have to radiate
+27~MW, and the rest could come from 31~tonnes of burning graphite a day. We therefore say only that the source was probably hotter than 600~K.
+
+On 29~April the hottest parts seen by Landsat~\cite{rothery}, 1.8~m$^2$ at 1130 to 1430~K, radiated 0.2 to 0.4~MW, about ten times less or more. The comparison is loose, because the Landsat bands do not see surfaces of only
+a few hundred degrees. Between the two images, from 27~April on, sand, clay, lead and other materials were dropped on the reactor~\cite{grs}.
+
+\section{Other explanations}\label{sec:others}
+
+\subsection{Mirrored sunlight}\label{sec:mirror}
+
+The Sun stood 45.5~degrees from the zenith in the south-west. A mirror tilted by 25.9~degrees in that direction would have sent its light to the satellite, and 4~m$^2$ of metal would give the whole excess. But the metal
+would also add 56 and 66~counts in channels~1 and~2. Window glass would need 97~m$^2$ and add 112 and 131~counts, water 155~m$^2$ and add 45 and 53. The element differs from its neighbours by $+4.7$ and $-3.3$~counts, where clear land scatters by
+6.4 and 8.1. This excludes glass, water and bright metal. What remains is a flat sheet of metal of 5 to 22~m$^2$ with a roughness of 0.1 to 0.4~\um, dull in visible light and tilted at just this angle to about a tenth of a degree. On
+25~April the angle would have been 32.8~degrees, so the same sheet would not have shone on that day.
+Bright surfaces do exist at the plant. The U.S. Geological Survey~\cite{usgs} describes a spot of high reflectance at the edge of the complex in the Landsat images. It lies about 1.1~km west of reactor~4, too far away to be our source.
+
+A small sunlit cloud or puff of steam is excluded. By our estimate even one that is perfectly white at 3.7~\um\ would add about 30~counts or more in channel~1, and the element has only 4.7 more than its neighbours.
+
+\subsection{The power station itself}\label{sec:plant}
+
+Units~1 and~2 still ran at the time of the image. They were shut down on 27~April at 01:13 and 02:13 local time, and unit~3 on 26~April at about 05:00~\cite{grs}. Their usual heat does not explain the source, since the excess was small on 25~April with all
+four units in operation.
+
+The explosion threw fuel and burning graphite out of the reactor. The fires around it were put out by about 05:00 local time~\cite{grs}, eleven hours before the image, while the reactor went on burning. The image cannot tell the open shaft from
+hot debris, a roof that still burned, or the turbine hall beside it. All of these lie within the error of the place.
+
+\subsection{Smoke}\label{sec:smoke}
+
+We looked for a streak that starts at the reactor and follows the wind, which blew to the west at 5 to 7~m/s~\cite{era5}. The contrast along the wind is 0.013 in the reflectance of channel~1, 0.9~K in channel~4 and 2.4~K in channel~3 minus channel~4. Of 400 random clear places
+119, 188 and 108 have as much. No plume is seen. There may still have been one, since hot gas with little smoke or water is transparent in these channels.
+
+\section{Other passes}\label{sec:passes}
+
+\subsection{The first night}\label{sec:night}
+
+NOAA-9 saw the site twice in the night after the explosion, on 26~April at 00:31 and at 02:12, from 55 and 44~degrees from the zenith. We have not examined the first of these passes. Of the second we have only the reduced data of the recorder on board~\cite{eumetsat}, with every third line and elements about 6~km wide. The largest
+excess near the reactor is 0.029, or 6.1~times the scatter, above the limit of 5 that the rules set for the night. We do not count it, for three reasons.
+
+The reactor lies at the edge of this element, between two recorded lines. A source as strong as that of noon would have added only 0.006. If the pointing is off by half a line and most of a sample, which is possible in this pass, it would have added anything from nothing to 0.036.
+
+About a third of the ground in the element is the cooling pond, which the running units kept warm. A neighbouring element has the same share of the pond and does not see the reactor at all. Its excess is 0.012, or 2.5~times the scatter. The pond thus explains a part of the signal, and
+it would explain the whole if its water had 297~K at the plant and 290~K at the other end, and if cloud also cooled the rest of the two elements to 266 and 270~K. The water left the plant warm and cooled on its way around the pond~\cite{usgs}, but we do not know its temperature in that hour.
+
+The plant also stood at the edge of a cloud field. Two of the nine elements around it are 8 and 13~K colder in channel~4 than the warm land, more than the 6~K that the rules allow for a clear site. In the element and its neighbour channels~4 and~5 differ by
+0.8 and 1.3~K, as in only three of the 141 land elements of the fit. The pass of the night before the explosion, which we have not seen, could show what the pond alone does.
+
+\subsection{The following days}\label{sec:later}
+
+NOAA-9 saw the site twice a day from less than 41~degrees from the zenith on the following days: on 27~April at 02:01 and 11:52, on 28~April at 01:50 and 11:42, on 29~April at 01:39 and 11:31, and on 30~April at 01:29 and 11:20. These images could show
+how long the source lasted and how it faded when material was dropped on it. We have not examined them. The picture in~\cite{metoffice} shows the plant free of cloud on 27~April at 02:00. This pass is therefore the best next test, at night and without sunlight. Its reduced data exist~\cite{eumetsat}, but with every third line only.
+
+The recorder cannot replace the full resolution at noon of 26~April. It kept every third line and four samples of five. PATMOS-x was made from its data and shows which. One of 15~choices agrees with 1,143 of
+8,259~elements, the others with 322 to 413. By this choice line 1083 was kept, but sample 909, the hottest element, was dropped. PATMOS-x itself, which the rules also named, took no element of the reactor.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item The result rests on one image. The night pass at 02:12 is undecided. The pass at 00:31 and the later ones were not examined.
+  \item The image shows neither the temperature of the source nor which part of the plant was hot. The power holds for a black surface.
+  \item A sheet of dull metal that mirrored the Sun by chance would need an unlikely angle but is not excluded.
+  \item Without channels~1 and~2 the ratio of 26~April falls below the limit of the rule. The comparison day has two weak points, the place and a small cloud.
+  \item The list of comparison places was written after the reactor had been measured. The random places were drawn a second time, because damaged lines had slipped into the first sample. The places of two steel works, Cherepovets and Yenakiieve, were corrected after a review, because the listed points lay about 2~km beside them.
+  \item The rules were saved on our own computer, without an outside time stamp.
+  \item The papers~\cite{givri,matson} are unread. The first probably reports heat at the reactor, and the second may. A conference paper of 2024 on signs of accidents at nuclear plants~\cite{berthoud} is unread as well. We searched Crossref, OpenAlex, GitHub, Zenodo, the Internet Archive and the web in English, Russian and Ukrainian.
+    NOAA's own archive needs an account and was not searched. It may hold other full-resolution images of these days.
+\end{enumerate}
+
+\section{Data and verification}\label{sec:verification}
+
+The directory \code{data/} holds the raw counts of 121 by 121~elements around the reactor on both days with the calibration readings, two original lines, the counts around the 24~clear comparison places, and tables. The program
+\code{verify.py} recomputes the numbers of Sections~\ref{sec:images} to~\ref{sec:passes} from these files. It calibrates the counts, measures the reactor and the 24~places again, and repeats the fits, the limits of the temperature, the test with
+mirrored sunlight and the search for a plume. Read from tables, and not recomputed, are the fit of the pointing, the search of the whole images, the values at the random places, the shares of the pond in the night, the cloud in the night pass, the comparison with the recorder, and the times and
+angles of the passes. The wind, the sampling of PATMOS-x, the estimate for a small cloud and the statements from the literature are not checked.
+
+\section*{AI assistance and verification}
+\addcontentsline{toc}{section}{AI assistance and verification}
+
+Zachary J. Lewis is the sole author. The author credits \textbf{Claude Opus 5.6} (Anthropic) as an AI research assistant. AI tools searched the literature, wrote the programs, and prepared the manuscript under the author's direction. A separate AI session measured the noon image again from the original
+files with its own program. It knew the claim but had not opened our files. It finds the source at the same element, 0.1 to 0.2~km east and 0.2 to 0.3~km south of reactor~4, with an excess of 0.28 to 0.37~\unit\ and a power of 10 to 13~MW, or 8 to 11 above the day before. Of 19,640 random places that it drew, nine have as
+large an excess. It also pointed to mirrored sunlight and to the cement works at Chelm. Its numbers are not part of the verifier. Another AI session reviewed the finished paper, found the source again in the original files, and corrected the places of two steel works and the account of the night pass. This is a research preprint. It has not been reviewed by a human expert.
+
+\section*{Acknowledgements}
+
+The images were received by the Dundee Satellite Receiving Station and are kept by NEODAAS and the Centre for Environmental Data Analysis. This work has also used data of EUMETSAT, the U.S. Geological Survey, NOAA, the Copernicus Climate Change Service, and
+the water map of the Joint Research Centre (source: EC JRC/Google).
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{degeer}
+L.-E. De Geer, C.~Persson, H.~Rodhe,
+A nuclear jet at Chernobyl around 21:23:45 UTC on April~25, 1986,
+Nucl.\ Technol.\ \textbf{201} (2018), 11--22.
+\doi{10.1080/00295450.2017.1384269}.
+
+\bibitem{richter}
+R.~Richter, F.~Lehmann, R.~Haydn, P.~Volk,
+Analysis of LANDSAT TM images of Chernobyl,
+Int.\ J. Remote Sens.\ \textbf{7} (1986), 1859--1867.
+\doi{10.1080/01431168608948979}.
+
+\bibitem{rothery}
+D.~A. Rothery,
+A re-interpretation of Landsat TM data on Chernobyl,
+Int.\ J. Remote Sens.\ \textbf{10} (1989), 1423--1427.
+\doi{10.1080/01431168908903976}.
+
+\bibitem{usgs}
+F.~G. Sadowski, S.~J. Covington,
+Processing and analysis of commercial satellite image data of the nuclear accident near Chernobyl, U.S.S.R.,
+\href{https://pubs.usgs.gov/bul/1785/report.pdf}{U.S. Geological Survey Bulletin 1785} (1987).
+
+\bibitem{givri}
+J.~R. Givri,
+Satellite remote sensing data on industrial hazards,
+Adv.\ Space Res.\ \textbf{15} (1995), no.~11, 87--90.
+\doi{10.1016/0273-1177(95)00078-S} (not read, only index words and the list of references).
+
+\bibitem{smith}
+K.~Smith,
+Environmental Hazards: Assessing Risk and Reducing Disaster, 4th edition,
+Routledge, London, 2004 (one sentence seen in a search extract).
+
+\bibitem{matson}
+M.~Matson, G.~Stephens, J.~Robinson,
+Fire detection using data from the NOAA-N satellites,
+Int.\ J. Remote Sens.\ \textbf{8} (1987), 961--970.
+\doi{10.1080/01431168708954740} (abstract read).
+
+\bibitem{brandli}
+H.~W. Brandli,
+Satellite evidence of ``Chernobyl'',
+Bull.\ Amer.\ Meteor.\ Soc.\ \textbf{69} (1988), 39.
+\doi{10.1175/1520-0477-69.1.39}.
+
+\bibitem{metoffice}
+Meteorological Office,
+Annual Report 1986,
+HMSO, London, 1987, back cover.
+
+\bibitem{toyota}
+H.~Toyota, S.~Tanaka, Y.~Nakayama,
+Satellite views of the Chernobyl nuclear complex and vicinity,
+J. Remote Sens.\ Soc.\ Japan \textbf{6} (1986), no.~2, 165--185.
+\doi{10.11440/rssj1981.6.165}.
+
+\bibitem{meteor}
+Heliometr, page on the Chernobyl accident, in Russian,
+\href{http://heliometr-doklad.narod.ru/puc3-1.html}{heliometr-doklad.narod.ru} (read 26~December 2026).
+
+\bibitem{pulinets}
+S.~Pulinets, D.~Ouzounov, K.~Boyarchuk, N.~Laverov,
+Remote sensing applications for diagnostics of the radioactive pollution of the ground surface and in the atmosphere,
+\href{https://meetingorganizer.copernicus.org/EGU2013/EGU2013-12303.pdf}{Geophysical Research Abstracts~15, EGU2013-12303} (2013).
+
+\bibitem{dundee}
+NEODAAS Dundee Satellite Receiving Station,
+Advanced Very High Resolution Radiometer (AVHRR) - Level~0 data from NEODAAS Dundee Satellite Receiving Station,
+Centre for Environmental Data Analysis (2020).
+\href{https://catalogue.ceda.ac.uk/uuid/1d76c5f6007648f8b81c37cbcb62024a}{catalogue.ceda.ac.uk}.
+
+\bibitem{pygac}
+Pytroll developers,
+pygac, version 1.4, calibration of AVHRR data,
+\href{https://github.com/pytroll/pygac}{github.com/pytroll/pygac}.
+
+\bibitem{patmosx}
+A.~K. Heidinger, M.~J. Foster, A.~Walther, X.~Zhao,
+The Pathfinder Atmospheres--Extended AVHRR climate dataset,
+Bull.\ Amer.\ Meteor.\ Soc.\ \textbf{95} (2014), 909--922.
+\doi{10.1175/BAMS-D-12-00246.1}.
+
+\bibitem{landsat}
+U.S. Geological Survey,
+Landsat~5 Thematic Mapper, scene \code{LT05\_L2SP\_182024\_19860429\_02\_T1}, 29~April 1986,
+read through the Microsoft Planetary Computer.
+
+\bibitem{jrc}
+J.-F. Pekel, A.~Cottam, N.~Gorelick, A.~S. Belward,
+High-resolution mapping of global surface water and its long-term changes,
+Nature \textbf{540} (2016), 418--422.
+\doi{10.1038/nature20584}.
+
+\bibitem{podguide}
+NOAA,
+NOAA Polar Orbiter Data User's Guide, Section~3, AVHRR Level~1b data base, revision of June 2001.
+
+\bibitem{way}
+K.~Way, E.~P. Wigner,
+The rate of decay of fission products,
+Phys.\ Rev.\ \textbf{73} (1948), 1318--1330.
+\doi{10.1103/PhysRev.73.1318}.
+
+\bibitem{grs}
+Gesellschaft f\"ur Anlagen- und Reaktorsicherheit,
+\href{https://www.grs.de/sites/default/files/2024-03/GRS_121_eng_0.pdf}{The Accident and the Safety of RBMK-Reactors, GRS-121} (1996), Table~3-1 and Section~3.2.
+
+\bibitem{era5}
+H.~Hersbach, B.~Bell, P.~Berrisford, and others,
+The ERA5 global reanalysis,
+Q. J. R. Meteorol.\ Soc.\ \textbf{146} (2020), 1999--2049.
+\doi{10.1002/qj.3803}.
+
+\bibitem{eumetsat}
+EUMETSAT,
+AVHRR fundamental data record, release~1, NOAA-9, 26~April 1986, 01:42 to 03:36.
+\href{https://doi.org/10.15770/EUM_SEC_CLM_0060}{doi:10.15770/EUM\_SEC\_CLM\_0060}.
+
+\bibitem{berthoud}
+R.~Smith, L.~Berthoud,
+Remote sensing techniques for detecting proxies of radiation anomalies at nuclear facilities,
+IEEE Aerospace Conference (2024), 1--14 (not read).
+\doi{10.1109/AERO58975.2024.10521106}.
+
+\end{thebibliography}
+\end{document}

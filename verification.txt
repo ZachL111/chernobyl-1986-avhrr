@@ -1,0 +1,178 @@
+Section 2.1: the images
+  [PASS] 25 April: bytes and words of an original line: (14800, 11100)
+  [PASS] 25 April: its first six words: [644, 367, 860, 413, 527, 149]
+  [PASS] 25 April: day of the year and time of this line: 115.000 12.000 13.000 53.349
+  [PASS] 25 April: the cut-out holds the same counts: True
+  [PASS] 25 April: and the same calibration readings: True
+  [PASS] 26 April: bytes and words of an original line: (14800, 11100)
+  [PASS] 26 April: its first six words: [644, 367, 860, 413, 527, 149]
+  [PASS] 26 April: day of the year and time of this line: 116.000 12.000 3.000 7.682
+  [PASS] 26 April: the cut-out holds the same counts: True
+  [PASS] 26 April: and the same calibration readings: True
+  [PASS] 25 April: bits with known content in 401 lines, damaged lines, their number: (425060, 1, 1310)
+  [PASS] 26 April: bits with known content in 401 lines, damaged lines, their number: (425060, 0, None)
+  [PASS] temperature of the warm target on the two days: 292.536 292.506
+  [PASS] channel 3 is saturated at: 322.139
+  [PASS] 25 April: places compared with PATMOS-x, and the difference in channels 3, 4, 5: 91.000 -0.270 0.000 0.020
+  [PASS] 26 April: places compared with PATMOS-x, and the difference in channels 3, 4, 5: 82.000 -0.230 0.100 0.120
+Section 2.2: the place of the reactor
+  [PASS] 25 April: shores more than 100 km away, scatter in lines and samples: 43.000 0.173 0.178
+  [PASS] 25 April: shores within 100 km, median rest in lines and samples: 2.000 0.615 -0.065
+  [PASS] 26 April: shores more than 100 km away, scatter in lines and samples: 35.000 0.159 0.148
+  [PASS] 26 April: shores within 100 km, median rest in lines and samples: 16.000 0.130 0.205
+  [PASS] 25 April: line and sample of the reactor: 1191 696.645
+  [PASS] 25 April: distance between lines and between samples, km: 1.100 0.919
+  [PASS] 25 April: angle of the satellite from the zenith: 20.279
+  [PASS] 25 April: time at the reactor, seconds after 12 h: 833.379
+  [PASS] 25 April: hours from the explosion: -9.164
+  [PASS] 26 April: line and sample of the reactor: 1084 909.312
+  [PASS] 26 April: distance between lines and between samples, km: 1.102 0.828
+  [PASS] 26 April: angle of the satellite from the zenith: 7.145
+  [PASS] 26 April: time at the reactor, seconds after 12 h: 187.776
+  [PASS] 26 April: hours from the explosion: 14.656
+  [PASS] Landsat on 29 April, band 5: hot spot east and north of the place used here, metres: 55.647 16.790
+  [PASS] Landsat on 29 April, band 7: hot spot east and north of the place used here, metres: 32.033 -5.112
+Section 4: the reactor at noon
+  [PASS] 25 April: raw counts of channels 1 to 5 at the place of the source: (130, 136, 421, 314, 361)
+  [PASS] 25 April: temperatures in channels 3, 4, 5: 307.878 297.444 296.248
+  [PASS] 26 April: raw counts of channels 1 to 5 at the place of the source: (130, 133, 150, 313, 362)
+  [PASS] 26 April: temperatures in channels 3, 4, 5: 317.772 297.517 296.144
+  [PASS] radiance of channel 3 on the two days, and the difference: 0.606 0.893 0.287
+  [PASS] 26 April: lowest counts of channel 3 in the 51 by 51 elements around: [150, 276, 290]
+  [PASS] 25 April: excess: 0.057
+  [PASS] 25 April: scatter of the land, and the ratio: 0.020 2.837
+  [PASS] 25 April: line and sample of the largest excess: (1190, 696)
+  [PASS] 26 April: excess: 0.270
+  [PASS] 26 April: scatter of the land, and the ratio: 0.016 16.873
+  [PASS] 26 April: line and sample of the largest excess: (1083, 909)
+  [PASS] change from 25 to 26 April, and in units of the combined scatter: 0.213 8.240
+  [PASS] 26 April: excess before, after and below the hottest element, thousandths: 29.012 75.615 59.769
+  [PASS] 25 April: channel 4 of the nine elements, smallest and largest, and of the warm land: 292.696 297.444 295.669
+  [PASS] 25 April: reflectance above that of the land, brightest and second element: 0.060 0.024
+  [PASS] 26 April: channel 4 of the nine elements, smallest and largest, and of the warm land: 293.415 297.517 295.006
+  [PASS] 26 April: reflectance above that of the land, brightest and second element: 0.023 0.022
+  [PASS] 26 April: distance of the nearest cloud in km, and its direction in degrees from north: 3.651 86.552
+  [PASS] 25 April: smallest and largest ratio with seven settings: 2.100 2.979
+  [PASS] 25 April: ratio without channels 1 and 2, two frames: 3.603 4.016
+  [PASS] 26 April: smallest and largest ratio with seven settings: 13.646 18.097
+  [PASS] 26 April: ratio without channels 1 and 2, two frames: 4.559 6.088
+Section 5: comparison places
+  [PASS] places without furnaces, clear on both days: (45, 19)
+  [PASS] places with furnaces, clear on both days: (7, 5)
+  [PASS] the reactor and the clear places, measured again from their raw counts: 25
+  [PASS] they agree with the table: True
+  [PASS] without furnaces: largest change, and in units of the scatter: 0.061 1.784
+  [PASS] without furnaces: largest excess on 25 and on 26 April: 0.093 0.064
+  [PASS] Chelm cement: excess on 25 and 26 April, and the change: 0.054 0.169 0.115
+  [PASS] Chelm cement: change in units of the scatter: 8.734
+  [PASS] Cherepovets steel: excess on 25 and 26 April, and the change: 0.328 0.395 0.066
+  [PASS] Cherepovets steel: change in units of the scatter: 7.198
+  [PASS] Kosice steel: excess on 25 and 26 April, and the change: 0.244 0.216 -0.028
+  [PASS] Kosice steel: change in units of the scatter: -1.252
+  [PASS] Katowice steel: excess on 25 and 26 April, and the change: 0.233 0.103 -0.130
+  [PASS] Katowice steel: change in units of the scatter: -4.099
+  [PASS] Yenakiieve steel: excess on 25 and 26 April, and the change: 0.344 0.325 -0.018
+  [PASS] Yenakiieve steel: change in units of the scatter: -0.905
+  [PASS] the four steel works: smallest and largest excess on the two days: 8.000 0.103 0.395
+  [PASS] change at Chelm against that at the reactor: 0.538
+  [PASS] random clear places: 4000
+  [PASS] those with as large an excess as the reactor on 26 April, on 26 April and on 25 April: (12, 5)
+  [PASS] those with as large a change, both in light and in units of the scatter: 6
+  [PASS] the table of the largest changes holds these six: True
+  [PASS] of the six, clear on both days, and with cloud on 25 April only and on 26 April: (3, 1, 2)
+  [PASS] those above the limit of 7.3 of the rule, on 26 April and on 25 April: [64, 57]
+  [PASS] those outside Figure 2: 5
+  [PASS] the table of Figure 2 agrees with the comparison places: True
+  [PASS] 25 April: other hot spots within 100, 200 and 400 km: (5, 17, 73)
+  [PASS] 25 April: clear land within these distances, square km: (17187, 74919, 323519)
+  [PASS] 25 April: clear land for each hot spot within 400 km, square km: 4432
+  [PASS] 25 April: part of the ground within 100 km that is clear land: 0.547
+  [PASS] 26 April: other hot spots within 100, 200 and 400 km: (0, 3, 48)
+  [PASS] 26 April: clear land within these distances, square km: (16214, 66595, 285237)
+  [PASS] 26 April: clear land for each hot spot within 400 km, square km: 5942
+  [PASS] 26 April: part of the ground within 100 km that is clear land: 0.516
+  [PASS] 25 April: strongest of the five within 100 km, its excess, distance in km, and counts of channels 1 and 4: 0.362 63.700 103.000 328.000
+  [PASS] the other four: smallest count of channel 1 and of channel 4: (140, 399)
+  [PASS] 25 April: nearest hot spot, km: 13.600
+  [PASS] 26 April: hot spots within 3 km of the reactor, and the line and sample: [(1083, 909)]
+  [PASS] clear dry elements in the whole images: {'25 April': 1616957, '26 April': 1428396}
+Section 6: strength and temperature
+  [PASS] point source: number of fits, line and sample: 20.000 1083 909.076
+  [PASS] point source: smallest and largest chi square for 21 degrees of freedom: 16.119 38.281
+  [PASS] point source: km east and north of reactor 4: 0.290 -0.311
+  [PASS] the same with the rest found on the near shores: 0.082 -0.212
+  [PASS] distances from reactor 4, km: 0.425 0.228
+  [PASS] 25 April: strength at this place, and its error: 0.016 0.018
+  [PASS] 26 April: strength at this place, and its error: 0.298 0.020
+  [PASS] sum of the 3 by 3 box on the two days: 0.138 0.473
+  [PASS] nine elements on the two days, five settings, on 26 April centred on line 1084 and on line 1083, MW per steradian and micrometre: 0.338 0.495 0.060 0.177
+  [PASS] fit: radiance times area, middle, smallest, largest: 0.486 0.420 0.560
+  [PASS] fit: power in MW at 600 K: 12.229 19.389
+  [PASS] fit: power in MW at 700 K: 8.994 14.259
+  [PASS] fit: power in MW at 1000 K: 7.010 11.115
+  [PASS] fit: power in MW at 1400 K: 8.529 13.522
+  [PASS] fit, above the day before: radiance times area, middle, smallest, largest: 0.458 0.407 0.493
+  [PASS] fit, above the day before: power in MW at 600 K: 11.860 17.067
+  [PASS] fit, above the day before: power in MW at 700 K: 8.722 12.552
+  [PASS] fit, above the day before: power in MW at 1000 K: 6.799 9.784
+  [PASS] fit, above the day before: power in MW at 1400 K: 8.271 11.903
+  [PASS] box: radiance times area, middle, smallest, largest: 0.405 0.338 0.495
+  [PASS] box: power in MW at 600 K: 9.860 17.146
+  [PASS] box: power in MW at 700 K: 7.252 12.610
+  [PASS] box: power in MW at 1000 K: 5.652 9.829
+  [PASS] box: power in MW at 1400 K: 6.877 11.958
+  [PASS] box, above the day before: radiance times area, middle, smallest, largest: 0.312 0.249 0.383
+  [PASS] box, above the day before: power in MW at 600 K: 7.256 13.242
+  [PASS] box, above the day before: power in MW at 700 K: 5.336 9.738
+  [PASS] box, above the day before: power in MW at 1000 K: 4.159 7.591
+  [PASS] box, above the day before: power in MW at 1400 K: 5.060 9.235
+  [PASS] power from 700 to 1400 K, MW: 7.010 14.259
+  [PASS] the same above the day before, both methods: 4.159 12.552
+  [PASS] area of the source in m2 at 600, 700, 1000 and 1400 K: 2082 826.482 154.679 48.986
+  [PASS] channel 4 above the neighbours, scatter on clear land, places: 1.005 1.046 428.000
+  [PASS] lowest temperature that channel 4 allows, two and three scatters: 426.000 402.000
+  [PASS] decay heat at the time of the image, MW, real history and full power to the end: 15.224 17.115
+  [PASS] temperature at which the source radiates this heat, lowest and highest: 547.000 626.000
+  [PASS] power of a source of 500 K, MW, and graphite to burn for the rest, tonnes a day: 26.839 30.595
+  [PASS] power of 1.8 m2 at 1130 and at 1430 K, MW: 0.166 0.427
+Section 7: other explanations
+  [PASS] 25 April: angle of the Sun from the zenith, tilt of a mirror: 47.037 32.814
+  [PASS] 26 April: angle of the Sun from the zenith, tilt of a mirror: 45.549 25.887
+  [PASS] 26 April: azimuth to which the mirror leans: 229.930
+  [PASS] how exactly the tilt must be right, degrees: 0.132
+  [PASS] area of a perfect mirror, m2: 3.862
+  [PASS] metal: area in m2, counts added in channels 1 and 2: 4.291 56.218 65.768
+  [PASS] window glass: area in m2, counts added in channels 1 and 2: 96.539 112.435 131.536
+  [PASS] water: area in m2, counts added in channels 1 and 2: 154.462 44.974 52.614
+  [PASS] channel 1: counts above the neighbours, scatter on clear land: 4.667 6.351
+  [PASS] channel 2: counts above the neighbours, scatter on clear land: -3.333 8.085
+  [PASS] metal with a roughness of 0.05 um: area, counts added: 4.400 23.912 42.060
+  [PASS] metal with a roughness of 0.1 um: area, counts added: 4.747 1.840 11.001
+  [PASS] metal with a roughness of 0.4 um: area, counts added: 21.633 0.000 0.000
+  [PASS] 26 April: contrast along the wind in channel 1 (hundredths), in 4 and in 3 minus 4 (K): 1.275 0.872 2.382
+  [PASS] 26 April: random clear places, and those with as much contrast: (400, 119, 188, 108)
+  [PASS] 25 April: contrast along the wind in channel 1 (hundredths), in 4 and in 3 minus 4 (K): 4.768 2.742 4.960
+  [PASS] 25 April: random clear places, and those with as much contrast: (400, 14, 31, 20)
+Section 8: the night pass, the recorder and later passes
+  [PASS] night: largest excess, and in units of the scatter: 0.029 6.076
+  [PASS] night: its line and element: (3474, 345)
+  [PASS] night: excess of the neighbour that sees the pond only, and in units of the scatter: 0.012 2.474
+  [PASS] night: channel 4 below the warm land, the coldest three of the nine elements, K: -13.000 -8.100 -5.800
+  [PASS] night: channel 4 minus channel 5 in the element and in its neighbour, K: 0.800 1.340
+  [PASS] night: land elements of the fit, and those with a difference of at least 0.8 K: (141, 3)
+  [PASS] width of an element, four of five samples, km: 6.198
+  [PASS] share of the pond in the two elements: 0.320 0.320
+  [PASS] their view of the reactor, where 1 is full view: 0.050 0.000
+  [PASS] excess that the source of noon would add to this element, and the limits if the pointing is off by 0.6 lines and 0.7 samples: 0.006 0.000 0.036
+  [PASS] temperatures of the pond that give the excess of the neighbour and of the element: 290.214 296.948
+  [PASS] and of the rest of the element and of the neighbour in that case: 265.688 269.789
+  [PASS] 25 April: line and sample rule of the recorder, elements that agree, the other choices, all elements: (2, 0, 1254, 420, 496, 8265)
+  [PASS] 25 April: line and sample of the largest excess were recorded: (True, True)
+  [PASS] 26 April: line and sample rule of the recorder, elements that agree, the other choices, all elements: (0, 0, 1143, 322, 413, 8259)
+  [PASS] 26 April: line and sample of the largest excess were recorded: (True, False)
+  [PASS] passes in the night after the explosion, and the angle of the satellite from the zenith: [('00:31', 55), ('02:12', 44)]
+  [PASS] passes of 27 to 30 April with the satellite within 40 degrees of the zenith: 8
+  [PASS] their times: 02:01 11:52 01:50 11:42 01:39 11:31 01:29 11:20
+  [PASS] computed times of the two noon passes agree with the clock in the lines: True
+
+ALL 169 CHECKS PASSED

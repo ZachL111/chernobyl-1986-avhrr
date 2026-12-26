@@ -1,0 +1,54 @@
+place,kind,latitude,longitude,clear_on_both_days,key,excess_25_april,scatter_25_april,excess_26_april,scatter_26_april,change,change_in_scatters
+Reactor 4,reactor,51.3896,30.099,yes,p01,0.0575,0.0203,0.2704,0.0160,0.2129,8.24
+Rivne nuclear,no furnace,51.327,25.891,yes,p02,-0.0020,0.0076,0.0046,0.0078,0.0066,0.60
+Khmelnytskyi nuclear,no furnace,50.302,26.647,no,none,nan,nan,nan,nan,nan,nan
+Smolensk nuclear,no furnace,54.169,33.246,no,none,nan,nan,nan,nan,nan,nan
+Kursk nuclear,no furnace,51.675,35.606,no,none,nan,nan,nan,nan,nan,nan
+Ignalina nuclear,no furnace,55.604,26.56,no,none,nan,nan,nan,nan,nan,nan
+South Ukraine nuclear,no furnace,47.812,31.22,no,none,nan,nan,nan,nan,nan,nan
+Zaporizhzhia nuclear,no furnace,47.512,34.586,no,none,nan,nan,nan,nan,nan,nan
+Leningrad nuclear,no furnace,59.847,29.044,no,none,nan,nan,nan,nan,nan,nan
+Burshtyn power,no furnace,49.208,24.667,no,none,nan,nan,nan,nan,nan,nan
+Dobrotvir power,no furnace,50.213,24.375,yes,p03,0.0138,0.0133,0.0112,0.0138,-0.0026,-0.14
+Ladyzhyn power,no furnace,48.706,29.22,no,none,nan,nan,nan,nan,nan,nan
+Trypillia power,no furnace,50.134,30.747,no,none,nan,nan,nan,nan,nan,nan
+Zmiiv power,no furnace,49.585,36.523,no,none,nan,nan,nan,nan,nan,nan
+Lukoml power,no furnace,54.68,29.135,no,none,nan,nan,nan,nan,nan,nan
+Beryozovskaya power,no furnace,52.47,25.175,yes,p04,0.0275,0.0118,0.0067,0.0119,-0.0208,-1.24
+Kozienice power,no furnace,51.665,21.465,yes,p05,0.0431,0.0138,0.0296,0.0117,-0.0136,-0.75
+Polaniec power,no furnace,50.437,21.337,no,none,nan,nan,nan,nan,nan,nan
+Belchatow power,no furnace,51.266,19.33,no,none,nan,nan,nan,nan,nan,nan
+Novovoronezh nuclear,no furnace,51.275,39.2,no,none,nan,nan,nan,nan,nan,nan
+Kyiv centre,no furnace,50.45,30.523,no,none,nan,nan,nan,nan,nan,nan
+Minsk,no furnace,53.9,27.56,no,none,nan,nan,nan,nan,nan,nan
+Homel,no furnace,52.435,30.985,yes,p06,-0.0068,0.0168,0.0331,0.0152,0.0399,1.76
+Zhytomyr,no furnace,50.255,28.66,no,none,nan,nan,nan,nan,nan,nan
+Rivne town,no furnace,50.62,26.25,yes,p07,-0.0408,0.0195,0.0090,0.0206,0.0498,1.75
+Lutsk,no furnace,50.75,25.34,yes,p08,-0.0014,0.0182,-0.0140,0.0188,-0.0125,-0.48
+Lviv,no furnace,49.84,24.03,yes,p09,0.0065,0.0163,0.0151,0.0130,0.0085,0.41
+Brest,no furnace,52.095,23.69,yes,p10,0.0224,0.0085,0.0233,0.0122,0.0009,0.06
+Pinsk,no furnace,52.115,26.1,no,none,nan,nan,nan,nan,nan,nan
+Babruisk,no furnace,53.14,29.225,no,none,nan,nan,nan,nan,nan,nan
+Mahilyow,no furnace,53.9,30.335,yes,p11,0.0346,0.0086,0.0244,0.0190,-0.0102,-0.49
+Vitebsk,no furnace,55.19,30.205,no,none,nan,nan,nan,nan,nan,nan
+Smolensk,no furnace,54.78,32.045,yes,p12,0.0329,0.0132,0.0557,0.0171,0.0228,1.06
+Bryansk,no furnace,53.245,34.365,yes,p13,0.0930,0.0233,0.0356,0.0102,-0.0574,-2.26
+Kursk,no furnace,51.735,36.19,no,none,nan,nan,nan,nan,nan,nan
+Voronezh,no furnace,51.66,39.2,no,none,nan,nan,nan,nan,nan,nan
+Vilnius,no furnace,54.69,25.28,yes,p14,0.0272,0.0072,0.0376,0.0155,0.0104,0.61
+Riga,no furnace,56.95,24.11,no,none,nan,nan,nan,nan,nan,nan
+Warsaw,no furnace,52.23,21.01,no,none,nan,nan,nan,nan,nan,nan
+Lublin,no furnace,51.25,22.57,yes,p15,0.0276,0.0077,0.0406,0.0135,0.0130,0.84
+Bialystok,no furnace,53.13,23.16,yes,p16,0.0218,0.0066,0.0255,0.0111,0.0037,0.29
+Kharkiv,no furnace,49.99,36.23,no,none,nan,nan,nan,nan,nan,nan
+Chernihiv,no furnace,51.5,31.3,yes,p17,-0.0285,0.0181,-0.0212,0.0275,0.0073,0.22
+Slavutych site,no furnace,51.52,30.75,yes,p18,0.0026,0.0203,0.0638,0.0277,0.0612,1.78
+Korosten,no furnace,50.95,28.64,yes,p19,0.0919,0.0152,0.0361,0.0155,-0.0559,-2.57
+Mazyr town,no furnace,52.05,29.25,yes,p20,0.0227,0.0149,-0.0059,0.0191,-0.0286,-1.18
+Cherepovets steel,furnace,59.147,37.866,yes,p21,0.3285,0.0069,0.3949,0.0062,0.0665,7.20
+Lipetsk steel,furnace,52.555,39.62,no,none,nan,nan,nan,nan,nan,nan
+Yenakiieve steel,furnace,48.22,38.24,yes,p22,0.3439,0.0153,0.3254,0.0135,-0.0185,-0.91
+Kosice steel,furnace,48.61,21.2,yes,p23,0.2439,0.0141,0.2159,0.0174,-0.0280,-1.25
+Katowice steel,furnace,50.34,19.28,yes,p24,0.2333,0.0176,0.1030,0.0265,-0.1303,-4.10
+Krakow steel,furnace,50.08,20.09,no,none,nan,nan,nan,nan,nan,nan
+Chelm cement,furnace,51.14,23.53,yes,p25,0.0543,0.0087,0.1690,0.0098,0.1147,8.73
